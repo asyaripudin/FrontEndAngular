@@ -24,13 +24,6 @@ export class AuthService {
 
   register(formData: FormData): Observable<RegisterModel> {
      console.log("REGISTER SERVICE DIPANGGIL");
-    /*
-    const token = localStorage.getItem('token');
-    const headers = new HttpHeaders({
-    Authorization: `Bearer ${token}`
-  });
-  */
-
     return this.http.post<RegisterModel>(`${this.apiUrl}/Add`, formData);//Add adalah endpoint untuk menambahkan data karyawan baru
   }
 
@@ -64,11 +57,4 @@ export class AuthService {
     });
 
   }
-
-  uploadFile(formData: FormData) {
-  return this.http.post(
-    'http://localhost:5013/api/Karyawan/Upload',
-    formData
-  );
-}
 }
