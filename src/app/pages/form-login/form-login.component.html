@@ -1,0 +1,49 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="loading-overlay" *ngIf="isLoading">
+
+    <mat-spinner
+        diameter="70">
+    </mat-spinner>
+
+    <h5 class="mt-4">
+        {{ loadingMessage }}
+    </h5>
+
+</div>
+  <div class="card p-4" style="width: 400px;">
+    <h2 class="text-center mb-4">{{ pageTitle }}</h2>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3 col-form-label">
+        <label for="nik" class="form-label">NIK</label>
+        <input type="text" class="form-control" id="nik" formControlName="nik" placeholder="Enter NIK">
+      </div>
+      <div class="mb-3 col-form-label">
+        <label for="password" class="form-label">Password</label>
+        <div class="input-group">
+        <input
+        matInput
+        [type]="hidePassword ? 'password' : 'text'"
+        formControlName="password"
+        placeholder="Password"
+        class="form-control"
+        id="password"
+        >
+         <button
+      mat-icon-button
+      matSuffix
+      type="button"
+      (click)="hidePassword = !hidePassword">
+
+      <mat-icon>
+        {{ hidePassword ? 'visibility' : 'visibility_off' }}
+      </mat-icon>
+
+      </button>
+      </div>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Login</button><br/>
+      <div class="text-left mt-3">
+        <span>Don't have an account? <a [routerLink]="['/register']">Register</a></span>
+      </div>
+    </form>
+  </div>

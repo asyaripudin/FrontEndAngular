@@ -1,0 +1,117 @@
+<div>
+    <h2>Weather Forecast</h2>
+</div>
+<div class="top-container">
+
+  <!-- Rows per page -->
+
+  <div class="page-size-container">
+
+    <label class="me-2">
+
+      Rows per page:
+
+    </label>
+
+    <select
+      class="form-select"
+      [ngModel]="pageSize"
+      (ngModelChange)="pageSize = +$event; onPageSizeChange()">
+
+      <option
+        *ngFor="let size of pageSizeOptions"
+        [value]="size">
+
+        {{ size }}
+
+      </option>
+
+      <option [value]="weatherData.length">
+        All
+      </option>
+
+    </select>
+
+  </div>
+
+  <!-- Search -->
+
+  <div class="search-container">
+
+    <label class="me-2">
+
+      Search:
+
+    </label>
+
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Search..."
+      [(ngModel)]="searchText">
+
+  </div>
+
+</div>
+<div class="table-wrapper">
+    <table class="table table-bordered table-striped table-hover" cellpadding="5">
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>Date</th>
+            <th>Temperature (°C)</th>
+            <th>Temperature (°F)</th>
+            <th>Condition</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let w of paginatedData; let i = index">
+            <td class="center">{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+            <td class="center">{{ w.date | date:'dd/MM/yyyy' }}</td>
+            <td class="center">{{ w.temperatureC }}</td>
+            <td class="center">{{ w.temperatureF }}</td>
+            <td class="left">{{ w.summary }}</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+<!-- Pagination -->
+
+<div
+  class="pagination-container">
+  <!-- Navigation Buttons -->
+  <div class="navigation-container">
+    <button
+      class="btn btn-primary me-1"
+      (click)="firstPage()"
+      [disabled]="currentPage === 1">
+      First
+    </button>
+
+    <button
+      class="btn btn-primary me-1"
+      (click)="prevPage()"
+      [disabled]="currentPage === 1">
+      Prev
+    </button>
+
+    <span class="mx-2">
+      Page {{ currentPage }}
+      of {{ totalPages }}
+    </span>
+
+    <button
+      class="btn btn-primary me-1"
+      (click)="nextPage()"
+      [disabled]="currentPage === totalPages">
+      Next
+    </button>
+
+    <button
+      class="btn btn-primary"
+      (click)="lastPage()"
+      [disabled]="currentPage === totalPages">
+      Last
+    </button>
+  </div>
+</div>

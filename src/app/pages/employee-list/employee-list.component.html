@@ -1,0 +1,128 @@
+<div>
+    <h2>Employee List</h2>
+</div>
+<div class="top-container">
+  <!-- Rows per page -->
+  <div class="page-size-container">
+    <label class="me-2">
+      Rows per page:
+    </label>
+    <select
+      class="form-select"
+      [ngModel]="pageSize"
+      (ngModelChange)="pageSize = +$event; onPageSizeChange()">
+      <option
+        *ngFor="let size of pageSizeOptions"
+        [value]="size">
+
+        {{ size }}
+      </option>
+      <option [value]="filteredData.length">
+        All
+      </option>
+    </select>
+  </div>
+  <!-- Search -->
+  <div class="search-container">
+    <label class="me-2">
+      Search:
+    </label>
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Search..."
+      [(ngModel)]="searchText"
+      (ngModelChange)="onSearch()">
+  </div>
+</div>
+<div class="table-wrapper">
+    <table class="table table-bordered table-striped table-hover" cellpadding="5">
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>Nik</th>
+            <th>Nama</th>
+            <th>Jenis Kelamin</th>
+            <th>Tempat Lahir</th>
+            <th>Tanggal Lahir</th>
+            <th>Status</th>
+            <th>Alamat</th>
+            <th>Email</th>
+            <th>Nomor Telepon</th>
+            <th  *ngIf="isAdmin">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let e of paginatedData; let i = index">
+            <td class="center">{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+            <td class="center">{{ e.nik }}</td>
+            <td class="left">{{ e.nama }}</td>
+            <td class="center">{{ e.jenisKelamin }}</td>
+            <td class="left">{{ e.tempatLahir }}</td>
+            <td class="center">{{ e.tanggalLahir | date:'dd/MM/yyyy' }}</td>
+            <td class="left">{{ e.status }}</td>
+            <td class="left">{{ e.alamat }}</td>
+            <td class="left">{{ e.email }}</td>
+            <td class="center">{{ e.noTelp}}</td>
+            <td class="center action-cell" *ngIf="isAdmin">
+               <div class="action-buttons">
+                <button
+                    *ngIf="isAdmin"
+                    mat-icon-button
+                    color="primary"
+                    title="Edit"
+                    (click)="editEmployee(e)">
+                    <mat-icon class="edit-icon">edit</mat-icon>
+                </button>
+
+                <button
+                   *ngIf="isAdmin"
+                    mat-icon-button
+                    color="warn"
+                    title="Delete"
+                    (click)="deleteEmployee(e)">
+                    <mat-icon class="delete-icon">delete</mat-icon>
+                </button>
+            </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div
+  class="pagination-container">
+  <!-- Navigation Buttons -->
+  <div class="navigation-container">
+    <button
+      class="btn btn-primary me-1"
+      (click)="firstPage()"
+      [disabled]="currentPage === 1">
+      First
+    </button>
+    <button
+      class="btn btn-primary me-1"
+      (click)="prevPage()"
+      [disabled]="currentPage === 1">
+      Prev
+    </button>
+    <span class="mx-2">
+      Page {{ currentPage }}
+      of {{ totalPages }}
+    </span>
+    <button
+      class="btn btn-primary me-1"
+      (click)="nextPage()"
+      [disabled]="currentPage === totalPages">
+      Next
+    </button>
+    <button
+      class="btn btn-primary"
+      (click)="lastPage()"
+      [disabled]="currentPage === totalPages">
+      Last
+    </button>
+  </div>
+</div>
+
+

@@ -1,0 +1,80 @@
+body {
+  margin: 0;
+  overflow-x: hidden; /* hilangkan scroll horizontal */
+}
+
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#footer {
+  margin-top: 20px; /* dorong footer ke bawah */
+  background-color: black;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.title {
+  margin-top: 70px;   /* jarak dari atas */
+  text-align: center; /* tetap di tengah horizontal */
+}
+
+.content
+{
+	 flex: 1;
+}
+p
+{
+	font-family: arial;
+	font-size: 14px;
+	color:#000000;
+	text-align: justify;
+	text-indent:0.5in;
+	line-height: 1.5;
+}
+@media screen and (max-width: 480px)
+{
+
+  #footer {
+    margin-top: 20px; /* dorong footer ke bawah */
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 20px;
+  }
+
+	p
+	{
+		font-family: arial;
+		font-size: 11px;
+		color:#000000;
+		text-align: justify;
+		text-indent:0.5in;
+		line-height: 1.5;
+	}
+}
+@media screen and (max-width: 360px)
+{
+  #footer {
+    margin-top: 20px; /* dorong footer ke bawah */
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 20px;
+  }
+	p
+	{
+		font-family: arial;
+		font-size: 11px;
+		color:#000000;
+		text-align: justify;
+		text-indent:0.5in;
+		line-height: 1.5;
+	}
+}
+.nav-link {
+  cursor: pointer;
+}
