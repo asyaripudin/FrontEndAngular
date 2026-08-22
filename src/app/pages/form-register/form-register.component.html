@@ -277,7 +277,7 @@
       </div>
 
       <!-- Kondisi-->
-      <div class="row mb-3" *ngIf="isEditMode">
+      <div class="row mb-3" *ngIf="isEditMode && role === 'Admin'">
       <label class="col-sm-3 col-form-label">
          Kondisi
       </label>
@@ -318,6 +318,7 @@
     </div>
     </div>
     </div>
+
     <div class="row mb-3" *ngIf="isEditMode">
     <label class="col-sm-3 col-form-label">
       Password

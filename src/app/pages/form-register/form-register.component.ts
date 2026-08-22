@@ -84,6 +84,7 @@ export class FormRegisterComponent implements OnInit {
   selectedFile: File | null = null;
   isLoading = false;
   loadingMessage = '';
+  role: string='';
 
   constructor(
   private fb: FormBuilder,
@@ -124,6 +125,8 @@ export class FormRegisterComponent implements OnInit {
 }
 
 ngOnInit(): void {
+  this.role = localStorage.getItem('role') || '';
+  console.log('Role:', this.role);
 
   this.route.paramMap.subscribe(params => {
 

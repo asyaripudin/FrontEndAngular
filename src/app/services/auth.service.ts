@@ -35,11 +35,11 @@ export class AuthService {
     return this.http.put(`${this.apiUrl}/Update`, formData, { headers });
   }
   getLogin(nik: string, password: string): Observable<any>{
-    const token = localStorage.getItem('token');
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${token}`
-    });
-    return this.http.post(`${this.apiUrl}/Login/${nik}/${password}`, {}, { headers });
+    const request ={
+      nik:nik,
+      password:password
+    };
+    return this.http.post(`${this.apiUrl}/Login`, request);
   }
 
   logout(): void {
@@ -48,10 +48,14 @@ export class AuthService {
     .subscribe({
       next: () => {
         localStorage.removeItem('token');
+        localStorage.removeItem('role');
+        localStorage.removeItem('nik');
         this.router.navigate(['/login']);
       },
       error: () => {
         localStorage.removeItem('token');
+         localStorage.removeItem('role');
+         localStorage.removeItem('nik');
         this.router.navigate(['/login']);
       }
     });
