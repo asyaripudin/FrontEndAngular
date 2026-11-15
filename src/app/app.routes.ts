@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { FormRegisterComponent } from './pages/form-register/form-register.component';
-import { WeatherForecastComponent } from './pages/weather-forecast/weather-forecast.component';
 import { EmployeeListComponent } from './pages/employee-list/employee-list.component';
 import { FormLoginComponent } from './pages/form-login/form-login.component';
 import { AdminPageComponent } from './pages/admin-page.component/admin-page.component';
@@ -20,7 +19,6 @@ export const routes: Routes = [
 
       { path: 'employee', component: EmployeeListComponent, canActivate: [authGuard] },
       { path: 'register/:nik', component: FormRegisterComponent, canActivate: [authGuard] },
-      { path: 'weather', component: WeatherForecastComponent, canActivate: [authGuard] },
       { path: 'profile/:nik', component: FormRegisterComponent, canActivate: [authGuard] },
       { path: 'about', component: AboutComponent, canActivate: [authGuard] },
 
@@ -31,10 +29,9 @@ export const routes: Routes = [
     component: StaffPageComponent,
     canActivate: [authGuard],
     children: [
-     { path: 'employee', component: EmployeeListComponent, canActivate: [authGuard] },
-     { path: 'register/:nik', component: FormRegisterComponent, canActivate: [authGuard] },
-     { path: 'weather', component: WeatherForecastComponent, canActivate: [authGuard] },
-     { path: 'profile/:nik', component: FormRegisterComponent, canActivate: [authGuard] },
+    { path: 'employee', component: EmployeeListComponent, canActivate: [authGuard] },
+    { path: 'register/:nik', component: FormRegisterComponent, canActivate: [authGuard] },
+    { path: 'profile/:nik', component: FormRegisterComponent, canActivate: [authGuard] },
     { path: 'about', component: AboutComponent, canActivate: [authGuard] },
     ]
   },
