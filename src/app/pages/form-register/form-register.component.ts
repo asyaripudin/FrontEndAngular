@@ -1,33 +1,22 @@
-import { Component, OnInit  } from '@angular/core';
-import {
-  FormBuilder,
-  FormGroup,
-  Validators,
-  ReactiveFormsModule
-} from '@angular/forms';
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import {
-  MAT_DATE_FORMATS,
-  MAT_DATE_LOCALE
-} from '@angular/material/core';
-
-import {
-  provideMomentDateAdapter
-} from '@angular/material-moment-adapter';
+import { MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatNativeDateModule } from '@angular/material/core';
+import { finalize } from 'rxjs/operators';
+import { provideMomentDateAdapter } from '@angular/material-moment-adapter';
 import { formatDate } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
 import { ActivatedRoute } from '@angular/router';
-import { switchMap } from 'rxjs/operators';
 import { RouterModule } from '@angular/router';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { finalize } from 'rxjs/operators';//agar efek loading tampil walaupun alert update sukses dicomment
 import Swal from 'sweetalert2';
 import { EmployeeListService } from '../../services/services/employee-list-service';
 import { ChangeDetectorRef } from '@angular/core';
+import { Observable } from 'rxjs';
+import moment from 'moment';
 
 export const MY_DATE_FORMATS = {
   parse: {
@@ -52,25 +41,24 @@ export const MY_DATE_FORMATS = {
     MatFormFieldModule,
     RouterModule,
     MatProgressSpinnerModule,
-
   ],
 
-   providers: [
+  providers: [
     provideMomentDateAdapter(),
-     { provide: MAT_DATE_FORMATS, useValue: MY_DATE_FORMATS },
+    { provide: MAT_DATE_FORMATS, useValue: MY_DATE_FORMATS },
     {
       provide: MAT_DATE_LOCALE,
-      useValue: 'id-ID'
-    }
+      useValue: 'id-ID',
+    },
   ],
 
   templateUrl: './form-register.component.html',
-   styleUrls: ['./form-register.component.scss']
+  styleUrls: ['./form-register.component.scss'],
 })
 export class FormRegisterComponent implements OnInit {
-
   isEditMode: boolean = false; // Menentukan Register atau Update
-  isUpdateSuccess = false;  // Menentukan apakah Update sudah berhasil
+  isUpdateSuccess = false; // Menentukan apakah Update sudah berhasil
+  isEditPage: boolean = false;
   nik: string | null = null;
   pageTitle = 'Register';
   registerForm!: FormGroup;
@@ -84,304 +72,317 @@ export class FormRegisterComponent implements OnInit {
   selectedFile: File | null = null;
   isLoading = false;
   loadingMessage = '';
-  role: string='';
+  role: string = '';
 
   constructor(
-  private fb: FormBuilder,
-  private authService: AuthService,
-  private route: ActivatedRoute,
-  private employeeService: EmployeeListService,
-  private cdr: ChangeDetectorRef
-) {
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private route: ActivatedRoute,
+    private employeeService: EmployeeListService,
+    private cdr: ChangeDetectorRef,
+  ) {
+    this.maxDate = new Date();
+    this.maxDate.setFullYear(this.maxDate.getFullYear() + 100);
 
-  this.maxDate = new Date();
-  this.maxDate.setFullYear(
-    this.maxDate.getFullYear() + 100
-  );
+    this.minDate = new Date();
+    this.minDate.setFullYear(this.minDate.getFullYear() - 100);
 
-  this.minDate = new Date();
-  this.minDate.setFullYear(
-    this.minDate.getFullYear() - 100
-  );
+    this.startDate.setFullYear(this.startDate.getFullYear());
+    this.registerForm = this.fb.group({
+      nik: ['', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]],
 
-  this.startDate.setFullYear(
-    this.startDate.getFullYear()
-  );
+      nama: ['', Validators.required],
+      jenisKelamin: [''],
+      status: ['', Validators.required],
+      tempatLahir: ['', Validators.required],
+      tanggalLahir: [null, Validators.required],
+      alamat: ['', Validators.required],
 
-  this.registerForm = this.fb.group({
-    nik: ['', Validators.required],
-    nama: ['', Validators.required],
-    jenisKelamin: [''],
-    status: ['', Validators.required],
-    tempatLahir: ['', Validators.required],
-    tanggalLahir: ['', Validators.required],
-    alamat: ['', Validators.required],
-    email: ['', Validators.required],
-    noTelp: ['', Validators.required],
-    photo: [null],
-    isActive: [true, Validators.required],
-    password:['']
-  });
-}
+      email: ['', [Validators.required, Validators.email]],
 
-ngOnInit(): void {
-  this.role = localStorage.getItem('role') || '';
-  console.log('Role:', this.role);
+      noTelp: ['', [Validators.required, Validators.pattern(/^[0-9]+$/)]],
 
-  this.route.paramMap.subscribe(params => {
+      photo: [null],
+      isActive: [true],
+      password: [''],
+    });
+  }
 
-    const encryptedNik = params.get('nik');
-    //this.nik = params.get('nik');
+  ngOnInit(): void {
+    this.role = localStorage.getItem('role') || '';
+    console.log('Role:', this.role);
 
-    if (encryptedNik) {
+    // Membedakan halaman Edit Employee dan Employee Profile
+    const currentPath = this.route.snapshot.routeConfig?.path;
 
-      this.isEditMode = true;
-      this.pageTitle = 'Update';
+    this.isEditPage = currentPath === 'register/:nik';
 
-      this.employeeService.decryptNik(encryptedNik).subscribe({
-        next: (response: any) => {
+    console.log('Current Path:', currentPath);
+    console.log('Is Edit Page:', this.isEditPage);
 
-          console.log(
-            'NIK hasil decrypt:',
-            response.nik
-          );
+    this.route.paramMap.subscribe((params) => {
+      const encryptedNik = params.get('nik');
 
-          this.nik = response.nik;
-          //this.registerForm.reset(); // penting!
-          this.getKaryawanByNik(response.nik);
-        }
-      });
-    } else {
-      this.isEditMode = false;
-      this.pageTitle = 'Register';
+      if (encryptedNik) {
+        this.isEditMode = true;
 
-      this.registerForm.reset({
-        jenisKelamin: '',   // penting
-        status: '',
-        isActive: true
-  });
+        // Judul halaman berdasarkan route
+        this.pageTitle = this.isEditPage ? 'Update Employee' : 'Update Profile';
 
-     this.loadNik();
-   }
-});
-}
-  loadNik(): void { //fungsi void untuk load nik dari api
+        this.employeeService.decryptNik(encryptedNik).subscribe({
+          next: (response: any) => {
+            console.log('NIK hasil decrypt:', response.nik);
+
+            this.nik = response.nik;
+            this.getKaryawanByNik(response.nik);
+          },
+          error: (error: any) => {
+            console.error('Decrypt NIK Error:', error);
+          },
+        });
+      } else {
+        this.isEditMode = false;
+        this.pageTitle = 'Register';
+
+        this.registerForm.reset({
+          jenisKelamin: '',
+          status: '',
+          isActive: true,
+        });
+
+        this.loadNik();
+      }
+    });
+  }
+
+  loadNik(): void {
+    //fungsi void untuk load nik dari api
 
     this.authService.getNik().subscribe({
       next: (response) => {
-
         console.log(response);
 
         this.registerForm.patchValue({
-          nik: response
+          nik: response,
         });
-
       },
 
       error: (error) => {
         console.log(error);
-      }
+      },
     });
-
   }
   get f() {
     return this.registerForm.controls;
   }
 
-
   getKaryawanByNik(nik: string): void {
+    this.employeeService.getKaryawanByNik(nik).subscribe({
+      next: (response: any) => {
+        console.log('Response Karyawan:', response);
+        console.log('Photo:', response.photo);
+        this.registerForm.patchValue({
+          nik: response.nik,
+          nama: response.nama,
+          jenisKelamin: response.jenisKelamin,
+          status: response.status,
+          tempatLahir: response.tempatLahir,
+          tanggalLahir: response.tanggalLahir,
+          alamat: response.alamat,
+          email: response.email,
+          noTelp: response.noTelp,
+          photo: response.photo,
+          isActive: response.user?.isActive,
+        });
+        this.registerForm.markAsPristine();
+        // Tampilkan foto lama saat mode Update
+        if (response.photo) {
+          this.photoPreview = response.photo;
+          //this.photoPreview = 'http://localhost:5013/uploads/' + response.photo;
+        } else {
+          this.photoPreview = 'icon/icon_foto.png';
+        }
+      },
 
-  this.employeeService.getKaryawanByNik(nik).subscribe({
-
-    next: (response: any) => {
-
-      console.log("Response Karyawan:", response);
-      console.log("Photo:", response.photo);
-      this.registerForm.patchValue({
-        nik: response.nik,
-        nama: response.nama,
-        jenisKelamin: response.jenisKelamin,
-        status: response.status,
-        tempatLahir: response.tempatLahir,
-        tanggalLahir: response.tanggalLahir,
-        alamat: response.alamat,
-        email: response.email,
-        noTelp: response.noTelp,
-        photo: response.photo,
-        isActive: response.user?.isActive
-
-     });
-     this.registerForm.markAsPristine();
-     // Tampilkan foto lama saat mode Update
-     if (response.photo) {
-
-        this.photoPreview =
-          'http://localhost:5013/uploads/' + response.photo;
-
-      } else {
-
-        this.photoPreview =
-          'icon/icon_foto.png';
-      }
-
-    },
-
-    error: (error: any) => {
-      console.error(error);
-    }
-
-  });
-
+      error: (error: any) => {
+        console.error(error);
+      },
+    });
   }
 
   onFileSelected(event: Event): void {
+    console.log('FILE SELECTED DIPANGGIL');
 
-  console.log('FILE SELECTED DIPANGGIL');
+    const input = event.target as HTMLInputElement;
 
-  const input = event.target as HTMLInputElement;
-
-  if (!input.files || input.files.length === 0) {
-    return;
-  }
-
-  const file = input.files[0];
-
-  console.log('Nama file:', file.name);
-  console.log('Ukuran:', file.size);
-
-  this.selectedFile = file;
-
-  const reader = new FileReader();
-
-  reader.onload = (e: ProgressEvent<FileReader>) => {
-
-    console.log('HASIL READER:', e.target?.result);
-
-    this.photoPreview = e.target?.result as string;
-
-    console.log('PHOTO PREVIEW:', this.photoPreview);
-    this.cdr.detectChanges();
-
-  };
-
-  reader.onerror = (error) => {
-    console.error('FILE READER ERROR:', error);
-  };
-
-  reader.readAsDataURL(file);
-}
-
-onSubmit() {
-
-   this.submitted = true;
-     if (this.registerForm.invalid) {
+    if (!input.files || input.files.length === 0) {
       return;
     }
-   this.isLoading = true;
-   const formValue = this.registerForm.value;
-   const formData = new FormData();
 
-   formData.append('nik', String(formValue.nik));
-   formData.append('nama', formValue.nama);
-   formData.append('jenisKelamin', formValue.jenisKelamin);
-   formData.append('status', formValue.status);
-   formData.append('tempatLahir', formValue.tempatLahir);
-   formData.append('tanggalLahir', formatDate(formValue.tanggalLahir, 'yyyy-MM-dd', 'en-US'));
-   formData.append('alamat', formValue.alamat);
-   formData.append('email', formValue.email);
-   formData.append('noTelp', formValue.noTelp);
-   formData.append('isActive', String(formValue.isActive));
-   formData.append('password', formValue.password ?? '');
+    const file = input.files[0];
 
-   if (this.selectedFile) {
-       formData.append('photo', this.selectedFile);
+    console.log('Nama file:', file.name);
+    console.log('Ukuran:', file.size);
+
+    this.selectedFile = file;
+
+    const reader = new FileReader();
+
+    reader.onload = (e: ProgressEvent<FileReader>) => {
+      console.log('HASIL READER:', e.target?.result);
+
+      this.photoPreview = e.target?.result as string;
+
+      console.log('PHOTO PREVIEW:', this.photoPreview);
+      this.cdr.detectChanges();
+    };
+
+    reader.onerror = (error) => {
+      console.error('FILE READER ERROR:', error);
+    };
+
+    reader.readAsDataURL(file);
   }
-  // MODE UPDATE
-  //this.isEditMode=false;
-  console.log("MODE EDIT:", this.isEditMode);
-  if (this.isEditMode) {
-    console.log('PAYLOAD:', formData);
-    this.loadingMessage = 'Updating Process...';
+  onSubmit(): void {
+    this.submitted = true;
+
+    if (this.registerForm.invalid) {
+      this.registerForm.markAllAsTouched();
+      return;
+    }
+
     this.isLoading = true;
 
-    Swal.fire({
-    title: 'Updating Process...',
-    text: 'Please wait',
-    allowOutsideClick: false,
-    didOpen: () => {
-      Swal.showLoading();
-      }
-    });
-    //setTimeout(() => {
-    this.authService.updateKaryawan(formData).subscribe({
-    next: (res) => {
-      console.log('Update berhasil', res);
-      this.isUpdateSuccess = true;
+    const formValue = this.registerForm.value;
+    const formData = new FormData();
 
-      this.isLoading = false;
-      this.loadingMessage = '';
-      console.log('isUpdateSuccess =', this.isUpdateSuccess);
-      //alert('Data berhasil diupdate');
-      Swal.close();
+    formData.append('nik', String(formValue.nik ?? ''));
+    formData.append('nama', formValue.nama ?? '');
+    formData.append('jenisKelamin', formValue.jenisKelamin ?? '');
+    formData.append('status', formValue.status ?? '');
+    formData.append('tempatLahir', formValue.tempatLahir ?? '');
+
+    const tanggalLahir = formValue.tanggalLahir;
+
+    const formattedDate = tanggalLahir ? moment(tanggalLahir).format('YYYY-MM-DD') : '';
+
+    formData.append('tanggalLahir', formattedDate);
+    formData.append('alamat', formValue.alamat ?? '');
+    formData.append('email', formValue.email ?? '');
+    formData.append('noTelp', formValue.noTelp ?? '');
+    formData.append('isActive', String(formValue.isActive));
+
+    // Password wajib dikirim saat Register.
+    // Saat Update hanya dikirim jika diisi.
+    if (!this.isEditMode || formValue.password) {
+      formData.append('password', formValue.password ?? '');
+    }
+
+    // Upload foto jika ada foto baru.
+    if (this.selectedFile) {
+      formData.append('photo', this.selectedFile);
+    }
+
+    console.log('MODE EDIT:', this.isEditMode);
+
+    // MODE UPDATE
+    if (this.isEditMode) {
+      this.loadingMessage = 'Updating Process...';
+
       Swal.fire({
-        title: 'Update Successful',
-        text: 'Data has been updated successfully.',
-        icon: 'success',
-        confirmButtonText: 'OK'
+        title: 'Updating Process...',
+        text: 'Please wait',
+        allowOutsideClick: false,
+        didOpen: () => {
+          Swal.showLoading();
+        },
       });
-      this.registerForm.markAsPristine();
-    },
-    error: (err) => {
-      console.error(err);
-      this.isLoading = false;
-      this.loadingMessage = '';
-    }
-  });
-  //}, 5000); // Simulasi delay 1 detik
-  } else {
-  // MODE REGISTER
-  this.loadingMessage = 'Registering Process...';
-  this.isLoading = true;
-  //this.loadingMessage = '';
 
-  Swal.fire({
-  title: 'Registration Process...',
-  text: 'Please wait',
-  allowOutsideClick: false,
-  didOpen: () => {
-    Swal.showLoading();
-    }
-  });
-   console.log("=== ISI FORM DATA ===");
+      this.authService
+        .updateKaryawan(formData)
+        .pipe(
+          finalize(() => {
+            this.isLoading = false;
+            this.loadingMessage = '';
+            Swal.close();
+          }),
+        )
+        .subscribe({
+          next: (res) => {
+            console.log('Update berhasil:', res);
 
-  formData.forEach((value, key) => {
-    console.log(key, value);
-  });
-  //setTimeout(() => {
+            this.isUpdateSuccess = true;
 
+            this.registerForm.markAsPristine();
+            this.selectedFile = null;
 
-  this.authService.register(formData).subscribe({
-    next: (res) => {
-      console.log('Add sukses', res);
-      this.isLoading = false;
-      this.loadingMessage = '';
+            Swal.fire({
+              title: 'Update Successful',
+              text: 'Data has been updated successfully.',
+              icon: 'success',
+              confirmButtonText: 'OK',
+            });
+          },
 
-      Swal.close();
+          error: (err) => {
+            console.error('Update gagal:', err);
+
+            Swal.fire({
+              title: 'Update Failed',
+              text: err.error?.message || 'Data gagal diperbarui.',
+              icon: 'error',
+              confirmButtonText: 'OK',
+            });
+          },
+        });
+    } else {
+      // MODE REGISTER
+      this.loadingMessage = 'Registering Process...';
+
       Swal.fire({
-        title: 'Registration Successfully',
-        text: 'Data has been registered successfully.',
-        icon: 'success',
-        confirmButtonText: 'OK'
+        title: 'Registration Process...',
+        text: 'Please wait',
+        allowOutsideClick: false,
+        didOpen: () => {
+          Swal.showLoading();
+        },
       });
-    },
-    error: (err) => {
-      this.isLoading = false;
-      this.loadingMessage = '';
-      console.error(err);
-    }
-  });
 
+      this.authService
+        .register(formData)
+        .pipe(
+          finalize(() => {
+            this.isLoading = false;
+            this.loadingMessage = '';
+            Swal.close();
+          }),
+        )
+        .subscribe({
+          next: (res) => {
+            console.log('Register berhasil:', res);
+
+            Swal.fire({
+              title: 'Registration Successful',
+              text: 'Data has been registered successfully.',
+              icon: 'success',
+              confirmButtonText: 'OK',
+            });
+
+            this.registerForm.markAsPristine();
+            this.selectedFile = null;
+          },
+
+          error: (err) => {
+            console.error('Register gagal:', err);
+
+            Swal.fire({
+              title: 'Registration Failed',
+              text: err.error?.message || 'Data gagal didaftarkan.',
+              icon: 'error',
+              confirmButtonText: 'OK',
+            });
+          },
+        });
+    }
   }
- }
 }
-

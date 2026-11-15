@@ -1,63 +1,49 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs/internal/Observable';
-import { Inject, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class EmployeeListService {
-  //apiUrl = 'http://localhost:5013/api/Karyawan/GetKaryawan';
-  apiUrl = 'http://localhost:5013/api/Karyawan';
-  constructor(
-    private http: HttpClient,
-    @Inject(PLATFORM_ID) private platformId: Object
-  ) {}
+  apiUrl = 'https://portofolioapi.runasp.net/api';
 
+  constructor(private http: HttpClient) {}
+
+  // Menampilkan seluruh data karyawan
   getEmployeeList(): Observable<any[]> {
-    let token = '';
-     if (isPlatformBrowser(this.platformId)) {
-      token = localStorage.getItem('token') || '';
-    }
-
-    const headers = new HttpHeaders({
-    Authorization: `Bearer ${token}`
-  });
-    return this.http.get<any[]>(`${this.apiUrl}/GetKaryawan`, { headers });
+    return this.http.get<any[]>(`${this.apiUrl}/Karyawan/GetKaryawan`, { withCredentials: true });
   }
+
+  // Menampilkan data karyawan berdasarkan NIK
   getKaryawanByNik(nik: string): Observable<any> {
-
-  return this.http.get<any>(
-    `${this.apiUrl}/GetKaryawanByNik/${nik}`
-  );
-
-  }
-  deleteEmployee(nik: string): Observable<any> {
-    let token = '';
-     if (isPlatformBrowser(this.platformId)) {
-      token = localStorage.getItem('token') || '';
-    }
-
-    const headers = new HttpHeaders({
-    Authorization: `Bearer ${token}`
-  });
-    return this.http.put(`http://localhost:5013/api/Karyawan/Delete/${nik}`, { headers });
-
-  }
-  encryptNik(nik: string): Observable<any> {
-
     return this.http.get<any>(
-      `${this.apiUrl}/EncryptNik/${nik}`
+      `${this.apiUrl}/Karyawan/GetKaryawanByNik/${encodeURIComponent(nik)}`,
+      { withCredentials: true },
     );
-
-  }
-  decryptNik(encryptedNik:string): Observable<any>{
-
-  return this.http.get<any>(
-    `${this.apiUrl}/DecryptNik/${encryptedNik}`
-  );
-
   }
 
+  // Menghapus data karyawan berdasarkan NIK
+  deleteEmployee(nik: string): Observable<any> {
+    return this.http.put(
+      `${this.apiUrl}/Karyawan/Delete/${encodeURIComponent(nik)}`,
+      {},
+      { withCredentials: true },
+    );
+  }
+
+  // Enkripsi NIK
+  encryptNik(nik: string): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/Karyawan/EncryptNik/${encodeURIComponent(nik)}`, {
+      withCredentials: true,
+    });
+  }
+
+  // Dekripsi NIK
+  decryptNik(encryptedNik: string): Observable<any> {
+    return this.http.get<any>(
+      `${this.apiUrl}/Karyawan/DecryptNik/${encodeURIComponent(encryptedNik)}`,
+      { withCredentials: true },
+    );
+  }
 }

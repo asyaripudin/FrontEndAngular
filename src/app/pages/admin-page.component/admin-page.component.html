@@ -21,6 +21,10 @@
               </li>
 
               <li class="nav-item">
+                <a class="nav-link" routerLink="/admin/about">About Developer</a>
+              </li>
+
+              <li class="nav-item">
                 <a class="nav-link" (click)="openProfile()">Employee Profile</a>
               </li>
 
@@ -57,7 +61,7 @@
 <!--Content-->
 <div class="content container-fluid justify-content-center">
   <!--<h1 class="title" *ngIf="router.url === '/admin'">{{ pageTitle }}</h1>-->
-   <h1 class="title" *ngIf="router.url === '/admin'">{{ pageTitle }}</h1>
+   <h4 class="title" *ngIf="router.url === '/admin'">{{ pageTitle }}</h4>
 <!-- CONTENT ROUTER -->
   <router-outlet></router-outlet>
 </div>
@@ -66,16 +70,11 @@
 <div class="row g-0">
   <div class="col-12">
     <div id="footer">
-      Sentra IT<br/>
-      JL. Cakung Timur<br/>
-      Jakarta Timur
+      <h5>Angular App</h5>
+        &copy; {{ currentYear }} Angular App. All rights reserved<br/>
+        Developer: A.Syaripudin(Full Stack Engineer/Developer)
     </div>
   </div>
 </div>
 </div>
 </div>
-
-
-
-
-

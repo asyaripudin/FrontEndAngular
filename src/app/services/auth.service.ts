@@ -1,64 +1,58 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { RegisterModel } from '../models/register.model';
 import { Router } from '@angular/router';
-import { HttpHeaders } from '@angular/common/http';
+import { map, catchError, of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  private apiUrl = 'http://localhost:5013/api/Karyawan';
+  private apiUrl = 'https://portofolioapi.runasp.net/api';
 
-  isLoggedIn(): boolean {
-    const token = localStorage.getItem('token');
-    return token !== null && token !== '';
+  isLoggedIn(): Observable<boolean> {
+    return this.http.get<any>(`${this.apiUrl}/Karyawan/Me`, { withCredentials: true }).pipe(
+      map(() => true),
+      catchError(() => of(false)),
+    );
   }
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+  ) {}
 
-  constructor(private http: HttpClient, private router: Router) {}
-
-   getNik(): Observable<any> {
-    return this.http.get(`${this.apiUrl}/Nik`);//untuk get Nik dari endpoint Nik di Api
+  getNik(): Observable<any> {
+    return this.http.get(`${this.apiUrl}/Nik`); //untuk get Nik dari endpoint Nik di Api
   }
 
   register(formData: FormData): Observable<RegisterModel> {
-     console.log("REGISTER SERVICE DIPANGGIL");
-    return this.http.post<RegisterModel>(`${this.apiUrl}/Add`, formData);//Add adalah endpoint untuk menambahkan data karyawan baru
+    console.log('REGISTER SERVICE DIPANGGIL');
+    return this.http.post<RegisterModel>(`${this.apiUrl}/Add`, formData); //Add adalah endpoint untuk menambahkan data karyawan baru
   }
 
-  updateKaryawan(formData: FormData) {
-    const token = localStorage.getItem('token');
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${token}`
+  updateKaryawan(formData: FormData): Observable<any> {
+    return this.http.put(`${this.apiUrl}/Karyawan/Update`, formData, {
+      withCredentials: true,
     });
-    return this.http.put(`${this.apiUrl}/Update`, formData, { headers });
   }
-  getLogin(nik: string, password: string): Observable<any>{
-    const request ={
-      nik:nik,
-      password:password
-    };
-    return this.http.post(`${this.apiUrl}/Login`, request);
+  getLogin(nik: string, password: string): Observable<any> {
+    const request = { nik, password };
+
+    return this.http.post(`${this.apiUrl}/Karyawan/Login`, request, { withCredentials: true });
   }
 
-  logout(): void {
+  getMe(): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/Karyawan/Me`, { withCredentials: true });
+  }
 
-  this.http.post('https://localhost:5013/api/Karyawan/logout', {})
-    .subscribe({
-      next: () => {
-        localStorage.removeItem('token');
-        localStorage.removeItem('role');
-        localStorage.removeItem('nik');
-        this.router.navigate(['/login']);
+  logout(): Observable<any> {
+    return this.http.post(
+      `${this.apiUrl}/Karyawan/Logout`,
+      {},
+      {
+        withCredentials: true,
       },
-      error: () => {
-        localStorage.removeItem('token');
-         localStorage.removeItem('role');
-         localStorage.removeItem('nik');
-        this.router.navigate(['/login']);
-      }
-    });
-
+    );
   }
 }

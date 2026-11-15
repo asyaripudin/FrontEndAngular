@@ -1,0 +1,82 @@
+.about-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.about-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.about-header {
+  background: #2563eb;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.about-header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.about-header p {
+  margin-top: 8px;
+}
+
+.about-content {
+  padding: 30px;
+  color: #374151;
+  line-height: 1.7;
+}
+
+.about-content h2 {
+  color: #1d4ed8;
+  margin-top: 25px;
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.tech-list {
+  display: grid;
+  gap: 12px;
+}
+
+.tech-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  background: #f3f4f6;
+  border-radius: 6px;
+  gap: 15px;
+}
+
+.about-content ul {
+  padding-left: 22px;
+}
+
+.about-footer {
+  background: #f3f4f6;
+  text-align: center;
+  padding: 15px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.about-footer p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .tech-item {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .about-content {
+    padding: 20px;
+  }
+}
