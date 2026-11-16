@@ -1,143 +1,186 @@
+/* =================================
+   GENERAL
+================================= */
 
-.action-buttons {
-  display: flex;
-  flex-direction: row;      /* pastikan horizontal */
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-}
-
-.action-buttons button {
-  display: inline-flex;    /* paksa sejajar */
-  width: auto !important;
+* {
+  box-sizing: border-box;
 }
 
-.action-cell {
-  text-align: center;
-}
+/* =================================
+   PAGE HEADER
+================================= */
 
-table {
-  width: 90%;
-  border-collapse: collapse;
-  margin: 0 auto;
-}
-.table-wrapper {
-  display: flex;
-  justify-content: center;
-}
-
-th {
-  background-color: #eeeeee;
-}
-
-th, td.center {
-  padding: 8px;
-  text-align: center;
-}
-td.left {
-  padding: 8px;
-  text-align: left;
-}
-h2 {
+.page-header {
+  width: 100%;
+  padding: 0 20px;
   margin-top: 70px;
+  margin-bottom: 25px;
   text-align: center;
 }
-.pagination-container {
 
-  display: flex;
-
-  justify-content: flex-end;
-
-  align-items: center;
-
-  gap: 30px;
-
-  margin-top: 20px;
-  margin-right: 5%;
-  flex-wrap: wrap;
-}
-
-.page-size-container {
-
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 10px;
-  margin-left: 5%;
-
-}
-.page-size-container label {
-
-  white-space: nowrap;
-
-  margin-bottom: 0;
-}
-.navigation-container {
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 10px;
-
-  flex-wrap: wrap;
-}
-
-.navigation-container .btn {
-
-  min-width: 80px;
-}
-
-.page-info {
-
+.page-header h2 {
+  font-size: 28px;
   font-weight: 600;
+  margin: 0;
+  overflow-wrap: anywhere;
 }
+
+/* =================================
+   TOP CONTAINER
+================================= */
 
 .top-container {
-
   display: flex;
-
   justify-content: space-between;
-
   align-items: center;
 
-  margin-bottom: 15px;
+  width: 100%;
+  padding: 0 5%;
+
+  margin-bottom: 20px;
+  gap: 15px;
 
   flex-wrap: wrap;
-
-  gap: 15px;
 }
+
+/* =================================
+   PAGE SIZE
+================================= */
+
+.page-size-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page-size-container label {
+  white-space: nowrap;
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+.page-size-container select {
+  width: 85px;
+  font-size: 14px;
+}
+
+/* =================================
+   SEARCH
+================================= */
 
 .search-container {
-
   display: flex;
-
-  align-items: flex-end;
-  margin-right: 5%;
+  align-items: center;
   gap: 10px;
-  white-space: nowrap;
 }
-.search-container label {
- white-space: nowrap;
 
- margin-bottom: 10px;
+.search-container label {
+  white-space: nowrap;
+  margin-bottom: 0;
+  font-size: 14px;
 }
 
 .search-container input {
-
   width: 220px;
+  max-width: 100%;
 }
+
+/* =================================
+   TABLE WRAPPER
+================================= */
+
+.table-wrapper {
+  width: 100%;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding-left: 5%;
+  padding-right: 5%;
+
+  margin-bottom: 20px;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+/* =================================
+   TABLE
+================================= */
+
+.table-wrapper table {
+  width: 100%;
+  min-width: 1100px;
+
+  border-collapse: collapse;
+  margin: 0;
+}
+
+.table-wrapper th {
+  background-color: #eeeeee;
+  text-align: center;
+  vertical-align: middle;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+
+.table-wrapper td {
+  font-size: 13px;
+  padding: 9px 12px;
+
+  vertical-align: middle;
+}
+
+td.center {
+  text-align: center;
+}
+
+td.left {
+  text-align: left;
+}
+
+/* =================================
+   ACTION BUTTONS
+================================= */
+
+.action-cell {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: row;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.action-buttons button {
+  display: inline-flex !important;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 35px;
+  height: 35px;
+
+  padding: 0;
+}
+
 button.mat-mdc-icon-button,
 button[mat-icon-button] {
   border: 0 !important;
   outline: 0 !important;
   box-shadow: none !important;
   background: transparent !important;
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-
 }
+
 .edit-icon {
   color: blue;
 }
@@ -146,31 +189,319 @@ button[mat-icon-button] {
   color: red;
 }
 
+/* =================================
+   PAGINATION
+================================= */
 
+.pagination-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
 
+  width: 100%;
 
+  padding: 0 5%;
+  margin-top: 20px;
+  margin-bottom: 25px;
+}
 
+.navigation-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
+  gap: 8px;
+  flex-wrap: wrap;
+}
 
+.navigation-container .btn {
+  min-width: 75px;
 
+  padding: 7px 12px;
 
+  font-size: 13px;
+  white-space: nowrap;
+}
 
+.page-info {
+  font-weight: 600;
+  font-size: 14px;
 
+  white-space: nowrap;
+  margin: 0 5px;
+}
 
+/* =================================
+   TABLET
+   768px - 1024px
+================================= */
 
+@media screen and (max-width: 1024px) {
 
+  .page-header {
+    margin-top: 60px;
+    margin-bottom: 20px;
+  }
 
+  .page-header h2 {
+    font-size: 25px;
+  }
 
+  .top-container {
+    padding: 0 4%;
+    gap: 12px;
+  }
 
+  .table-wrapper {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
 
+  .table-wrapper table {
+    min-width: 1050px;
+  }
 
+  .table-wrapper th {
+    font-size: 13px;
+    padding: 9px;
+  }
 
+  .table-wrapper td {
+    font-size: 12px;
+    padding: 8px;
+  }
 
+  .search-container input {
+    width: 190px;
+  }
 
+  .pagination-container {
+    padding: 0 4%;
+  }
 
+  .navigation-container .btn {
+    min-width: 65px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
 
+  .page-info {
+    font-size: 13px;
+  }
 
+}
 
+/* =================================
+   MOBILE LANDSCAPE / SMALL TABLET
+================================= */
 
+@media screen and (max-width: 767px) {
 
+  .page-header {
+    margin-top: 55px;
+    margin-bottom: 20px;
+    padding: 0 15px;
+  }
+
+  .page-header h2 {
+    font-size: 22px;
+  }
+
+  /* Top Container */
+
+  .top-container {
+    flex-direction: column;
+    align-items: stretch;
+
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .page-size-container {
+    justify-content: flex-start;
+  }
+
+  .page-size-container label {
+    font-size: 13px;
+  }
+
+  .page-size-container select {
+    width: 75px;
+    font-size: 13px;
+  }
+
+  /* Search */
+
+  .search-container {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .search-container label {
+    font-size: 13px;
+  }
+
+  .search-container input {
+    width: 75%;
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+  }
+
+  /* Table */
+
+  .table-wrapper {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .table-wrapper table {
+    min-width: 1000px;
+  }
+
+  .table-wrapper th {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  .table-wrapper td {
+    font-size: 11px;
+    padding: 7px 8px;
+  }
+
+  /* Pagination */
+
+  .pagination-container {
+    justify-content: center;
+    padding: 0 16px;
+  }
+
+  .navigation-container {
+    width: 100%;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .navigation-container .btn {
+    min-width: 0;
+
+    padding: 6px 9px;
+
+    font-size: 11px;
+  }
+
+  .page-info {
+    font-size: 11px;
+    margin: 0 3px;
+  }
+
+}
+
+/* =================================
+   SMALL MOBILE / PORTRAIT
+   480px and below
+================================= */
+
+@media screen and (max-width: 480px) {
+
+  .page-header {
+    margin-top: 50px;
+    margin-bottom: 18px;
+    padding: 0 12px;
+  }
+
+  .page-header h2 {
+    font-size: 19px;
+  }
+
+  .top-container {
+    padding: 0 12px;
+    gap: 10px;
+  }
+
+  .page-size-container label,
+  .search-container label {
+    font-size: 12px;
+  }
+
+  .page-size-container select {
+    width: 65px;
+    padding: 5px;
+    font-size: 12px;
+  }
+
+  .search-container input {
+    font-size: 12px;
+    padding: 7px;
+  }
+
+  /* Horizontal scrolling */
+
+  .table-wrapper {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .table-wrapper table {
+    min-width: 950px;
+  }
+
+  .table-wrapper th {
+    font-size: 11px;
+    padding: 7px;
+  }
+
+  .table-wrapper td {
+    font-size: 10px;
+    padding: 6px 7px;
+  }
+
+  /* Pagination */
+
+  .pagination-container {
+    padding: 0 10px;
+  }
+
+  .navigation-container {
+    gap: 4px;
+  }
+
+  .navigation-container .btn {
+    padding: 5px 7px;
+    font-size: 10px;
+    border-radius: 4px;
+  }
+
+  .page-info {
+    font-size: 10px;
+    margin: 0 2px;
+  }
+
+}
+
+/* =================================
+   VERY SMALL MOBILE
+   360px and below
+================================= */
+
+@media screen and (max-width: 360px) {
+
+  .page-header h2 {
+    font-size: 17px;
+  }
+
+  .navigation-container {
+    gap: 3px;
+  }
+
+  .navigation-container .btn {
+    padding: 5px 5px;
+    font-size: 9px;
+  }
+
+  .page-info {
+    font-size: 9px;
+  }
+
+}
 
