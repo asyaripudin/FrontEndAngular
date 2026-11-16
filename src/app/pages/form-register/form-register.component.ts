@@ -154,31 +154,39 @@ export class FormRegisterComponent implements OnInit {
       }
     });
   }
-
   loadNik(): void {
-  this.authService.getNik().subscribe({
-    next: (response: any) => {
-      console.log('Response GetNik:', response);
+    this.authService.getNik().subscribe({
+      next: (response: any) => {
+        console.log('Response GetNik:', response);
+        console.log('Response Type:', typeof response);
 
-      const nik = typeof response === 'string'
-        ? response
-        : response?.nik;
+        let nik: string = '';
 
-      if (nik) {
-        this.registerForm.patchValue({
-          nik: nik
-        });
+        if (typeof response === 'string' || typeof response === 'number') {
+          nik = String(response).trim();
+        } else if (typeof response === 'object' && response !== null) {
+          const value =
+            response.nik ?? response.data?.nik ?? response.result?.nik ?? response.data ?? null;
 
-        console.log('NIK berhasil ditampilkan:', nik);
-      } else {
-        console.error('NIK tidak ditemukan dalam response API');
-      }
-    },
-    error: (error: any) => {
-      console.error('Gagal mengambil NIK:', error);
-    }
-  });
-}
+          nik = value !== null ? String(value).trim() : '';
+        }
+
+        if (nik) {
+          this.registerForm.patchValue({
+            nik: nik,
+          });
+
+          console.log('NIK berhasil diisi:', nik);
+        } else {
+          console.error('NIK tidak ditemukan:', response);
+        }
+      },
+
+      error: (err: any) => {
+        console.error('Error GetNik:', err);
+      },
+    });
+  }
   get f() {
     return this.registerForm.controls;
   }
