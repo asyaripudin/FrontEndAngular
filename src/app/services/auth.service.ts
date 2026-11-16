@@ -28,7 +28,7 @@ export class AuthService {
 
   register(formData: FormData): Observable<RegisterModel> {
     console.log('REGISTER SERVICE DIPANGGIL');
-    return this.http.post<RegisterModel>(`${this.apiUrl}/Add`, formData); //Add adalah endpoint untuk menambahkan data karyawan baru
+    return this.http.post<RegisterModel>(`${this.apiUrl}/Karyawan/Add`, formData); //Add adalah endpoint untuk menambahkan data karyawan baru
   }
 
   updateKaryawan(formData: FormData): Observable<any> {
