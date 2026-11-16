@@ -23,7 +23,7 @@ export class AuthService {
   ) {}
 
   getNik(): Observable<any> {
-    return this.http.get(`${this.apiUrl}/Nik`); //untuk get Nik dari endpoint Nik di Api
+    return this.http.get(`${this.apiUrl}/Karyawan/Nik`); //untuk get Nik dari endpoint Nik di Api
   }
 
   register(formData: FormData): Observable<RegisterModel> {

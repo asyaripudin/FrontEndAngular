@@ -156,19 +156,25 @@ export class FormRegisterComponent implements OnInit {
   }
 
   loadNik(): void {
-    //fungsi void untuk load nik dari api
-
     this.authService.getNik().subscribe({
-      next: (response) => {
-        console.log(response);
+      next: (response: any) => {
+        console.log('Response GetNik:', response);
 
-        this.registerForm.patchValue({
-          nik: response,
-        });
+        const nik = typeof response === 'string' ? response : response?.nik;
+
+        if (nik) {
+          this.registerForm.patchValue({
+            nik: nik,
+          });
+
+          console.log('NIK berhasil ditampilkan:', nik);
+        } else {
+          console.error('NIK tidak ditemukan dalam response API');
+        }
       },
 
       error: (error) => {
-        console.log(error);
+        console.error('Gagal mengambil NIK:', error);
       },
     });
   }
