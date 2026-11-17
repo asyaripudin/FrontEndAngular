@@ -324,28 +324,16 @@ export class FormRegisterComponent implements OnInit {
         )
         .subscribe({
           next: (res) => {
-            console.log('Register berhasil:', res);
+            console.log('Update berhasil:', res);
 
-            // Reset seluruh textbox, radio button, dropdown,
-            // dan tanggal lahir
-            this.registerForm.reset();
+            this.isUpdateSuccess = true;
 
-            // Reset status form
             this.registerForm.markAsPristine();
-            this.registerForm.markAsUntouched();
-
-            // Reset status validasi
-            this.submitted = false;
-
-            // Hapus file foto yang dipilih
             this.selectedFile = null;
 
-            // Ambil NIK baru dari API
-            this.loadNik();
-
             Swal.fire({
-              title: 'Registration Successful',
-              text: 'Data has been registered successfully.',
+              title: 'Update Successful',
+              text: 'Data has been updated successfully.',
               icon: 'success',
               confirmButtonText: 'OK',
             });
@@ -388,15 +376,34 @@ export class FormRegisterComponent implements OnInit {
           next: (res) => {
             console.log('Register berhasil:', res);
 
+            // Reset seluruh form
+            this.registerForm.reset();
+
+            // Reset status form
+            this.registerForm.markAsPristine();
+            this.registerForm.markAsUntouched();
+            this.submitted = false;
+
+            // Reset foto
+            this.selectedFile = null;
+            this.photoPreview = '';
+
+            // Reset input file HTML
+            const fileInput = document.getElementById('photo') as HTMLInputElement;
+
+            if (fileInput) {
+              fileInput.value = '';
+            }
+
+            // Ambil NIK baru dari API
+            this.loadNik();
+
             Swal.fire({
               title: 'Registration Successful',
               text: 'Data has been registered successfully.',
               icon: 'success',
               confirmButtonText: 'OK',
             });
-
-            this.registerForm.markAsPristine();
-            this.selectedFile = null;
           },
 
           error: (err) => {
