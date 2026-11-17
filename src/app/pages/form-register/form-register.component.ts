@@ -226,37 +226,42 @@ export class FormRegisterComponent implements OnInit {
   }
 
   onFileSelected(event: Event): void {
-    console.log('FILE SELECTED DIPANGGIL');
-
     const input = event.target as HTMLInputElement;
 
-    if (!input.files || input.files.length === 0) {
-      return;
+    if (input.files && input.files.length > 0) {
+      const file = input.files[0];
+
+      // Validasi tipe file
+      const allowedTypes = ['image/jpeg', 'image/png'];
+
+      if (!allowedTypes.includes(file.type)) {
+        Swal.fire('Invalid File', 'Only JPG and PNG are allowed.', 'warning');
+        input.value = '';
+        return;
+      }
+
+      // Validasi ukuran maksimal 1 MB
+      if (file.size > 1024 * 1024) {
+        Swal.fire('Invalid File', 'Maximum photo size is 1 MB.', 'warning');
+        input.value = '';
+        return;
+      }
+
+      this.selectedFile = file;
+
+      // Aktifkan tombol Update
+      this.registerForm.markAsDirty();
+
+      // Preview foto baru
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        this.photoPreview = reader.result as string;
+        console.log('Preview foto:', this.photoPreview);
+      };
+
+      reader.readAsDataURL(file);
     }
-
-    const file = input.files[0];
-
-    console.log('Nama file:', file.name);
-    console.log('Ukuran:', file.size);
-
-    this.selectedFile = file;
-
-    const reader = new FileReader();
-
-    reader.onload = (e: ProgressEvent<FileReader>) => {
-      console.log('HASIL READER:', e.target?.result);
-
-      this.photoPreview = e.target?.result as string;
-
-      console.log('PHOTO PREVIEW:', this.photoPreview);
-      this.cdr.detectChanges();
-    };
-
-    reader.onerror = (error) => {
-      console.error('FILE READER ERROR:', error);
-    };
-
-    reader.readAsDataURL(file);
   }
   onSubmit(): void {
     this.submitted = true;
@@ -295,7 +300,7 @@ export class FormRegisterComponent implements OnInit {
 
     // Upload foto jika ada foto baru.
     if (this.selectedFile) {
-      formData.append('photo', this.selectedFile);
+      formData.append('PhotoFile', this.selectedFile);
     }
 
     console.log('MODE EDIT:', this.isEditMode);
@@ -329,7 +334,20 @@ export class FormRegisterComponent implements OnInit {
             this.isUpdateSuccess = true;
 
             this.registerForm.markAsPristine();
+
             this.selectedFile = null;
+
+            // Reset input file
+            const fileInput = document.getElementById('photo') as HTMLInputElement;
+
+            if (fileInput) {
+              fileInput.value = '';
+            }
+
+            // Perbarui preview menggunakan URL foto terbaru
+            if (res.photo) {
+              this.photoPreview = res.photo;
+            }
 
             Swal.fire({
               title: 'Update Successful',
@@ -376,43 +394,42 @@ export class FormRegisterComponent implements OnInit {
           next: (res) => {
             console.log('Register berhasil:', res);
 
-            // Reset seluruh form
-            this.registerForm.reset();
+            this.registerForm.reset({
+              nik: '',
+              nama: '',
+              jenisKelamin: '',
+              status: '',
+              tempatLahir: '',
+              tanggalLahir: null,
+              alamat: '',
+              email: '',
+              noTelp: '',
+              photo: null,
+              isActive: true,
+              password: '',
+            });
 
-            // Reset status form
             this.registerForm.markAsPristine();
             this.registerForm.markAsUntouched();
             this.submitted = false;
 
-            // Reset foto
             this.selectedFile = null;
-            this.photoPreview = '';
+            this.photoPreview = 'icon/icon_foto.png';
 
-            // Reset input file HTML
             const fileInput = document.getElementById('photo') as HTMLInputElement;
 
             if (fileInput) {
               fileInput.value = '';
             }
 
-            // Ambil NIK baru dari API
+            console.log('Form setelah reset:', this.registerForm.value);
+
             this.loadNik();
 
             Swal.fire({
               title: 'Registration Successful',
               text: 'Data has been registered successfully.',
               icon: 'success',
-              confirmButtonText: 'OK',
-            });
-          },
-
-          error: (err) => {
-            console.error('Register gagal:', err);
-
-            Swal.fire({
-              title: 'Registration Failed',
-              text: err.error?.message || 'Data gagal didaftarkan.',
-              icon: 'error',
               confirmButtonText: 'OK',
             });
           },
