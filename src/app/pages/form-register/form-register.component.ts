@@ -324,16 +324,28 @@ export class FormRegisterComponent implements OnInit {
         )
         .subscribe({
           next: (res) => {
-            console.log('Update berhasil:', res);
+            console.log('Register berhasil:', res);
 
-            this.isUpdateSuccess = true;
+            // Reset seluruh textbox, radio button, dropdown,
+            // dan tanggal lahir
+            this.registerForm.reset();
 
+            // Reset status form
             this.registerForm.markAsPristine();
+            this.registerForm.markAsUntouched();
+
+            // Reset status validasi
+            this.submitted = false;
+
+            // Hapus file foto yang dipilih
             this.selectedFile = null;
 
+            // Ambil NIK baru dari API
+            this.loadNik();
+
             Swal.fire({
-              title: 'Update Successful',
-              text: 'Data has been updated successfully.',
+              title: 'Registration Successful',
+              text: 'Data has been registered successfully.',
               icon: 'success',
               confirmButtonText: 'OK',
             });
