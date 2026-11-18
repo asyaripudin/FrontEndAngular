@@ -348,15 +348,6 @@
             accept=".jpg,.jpeg,.png"
             (change)="onFileSelected($event)"
         >
-
-       <!---
-        <button
-          type="button"
-          class="btn"
-          (click)="upload()">
-          Upload
-        </button>
-      -->
          <div
             class="invalid-feedback"
            *ngIf="submitted && f['photo'].errors"
@@ -370,7 +361,7 @@
       <!-- Button -->
       <div class="row">
         <div class="offset-sm-3 col-sm-9">
-          <button type="submit" class="btn btn-primary w-100"  [disabled]="isLoading || registerForm.invalid || (!registerForm.dirty && !selectedFile)">
+          <button type="submit" class="btn btn-primary w-100 btn-register"  [disabled]="isLoading || registerForm.invalid || (!registerForm.dirty && !selectedFile)">
             {{ pageTitle }}
           </button>
         </div>

@@ -116,6 +116,9 @@ export class FormLoginComponent implements OnInit {
 
         error: (err) => {
           console.error('Login Error:', err);
+          console.log('LOGIN GAGAL');
+          console.log('HTTP Status:', err.status);
+          console.log('Error Detail:', err.error);
 
           Swal.fire({
             icon: 'error',
@@ -124,6 +127,7 @@ export class FormLoginComponent implements OnInit {
               err.status === 401
                 ? 'NIK atau Password salah'
                 : 'Terjadi kesalahan saat menghubungi server',
+
           });
         },
       });

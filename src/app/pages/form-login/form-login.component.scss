@@ -51,13 +51,41 @@ h2 {
     backdrop-filter:blur(2px);
 
 }
-.login-container{
- max-width: 900px;
- margin: 20px auto;
-}
 .login-card {
+  width: min(90%, 400px);
+  padding: 24px;
+  margin: 0 auto;
+  box-sizing: border-box;
   background: #ffffff;
   border-radius: 12px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
   overflow: hidden;
+}
+/* HP dalam posisi portrait */
+@media (max-width: 576px) {
+    .login-card {
+        width: 92%;
+        padding: 20px;
+    }
+}
+
+/* Tablet */
+@media (min-width: 577px) and (max-width: 991px) {
+    .login-card {
+        width: 70%;
+        max-width: 400px;
+    }
+}
+
+/* Laptop dan desktop */
+@media (min-width: 992px) {
+    .login-card {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+.btn-login {
+    border-radius: 30px;
+    padding: 10px 20px;
+    font-weight: 600;
 }
