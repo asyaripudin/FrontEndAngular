@@ -60,7 +60,6 @@
               [(ngModel)]="searchProduct"
               [ngModelOptions]="{ standalone: true }"
             />
-
           </div>
         </div>
 
@@ -131,7 +130,6 @@
                     (ngModelChange)="updateQuantity(item)"
                     [ngModelOptions]="{ standalone: true }"
                   />
-
                 </td>
 
                 <td class="text-end fw-bold">
@@ -139,7 +137,13 @@
                 </td>
 
                 <td class="text-center">
-                  <button type="button" class="btn btn-danger btn-sm" (click)="removeProduct(i)">
+                  <button
+                    mat-icon-button
+                    class="btn-delete"
+                    title="Hapus Produk"
+                    type="button"
+                    (click)="removeProduct(i)"
+                  >
                     <mat-icon>delete</mat-icon>
                   </button>
                 </td>
@@ -183,8 +187,6 @@
               [(ngModel)]="paymentMethod"
               [ngModelOptions]="{ standalone: true }"
             >
-
-
               <option value="Cash">Cash</option>
 
               <option value="Transfer">Transfer</option>
@@ -207,7 +209,6 @@
               [(ngModel)]="amountPaid"
               [ngModelOptions]="{ standalone: true }"
             />
-
           </div>
 
           <div class="col-md-4">
