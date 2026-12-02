@@ -262,18 +262,15 @@ export class OrderComponent implements OnInit {
   }
 
   get filteredProducts(): Product[] {
-    const search = this.searchProduct.toLowerCase().trim();
+    const search = (this.searchProduct ?? '').toLowerCase();
 
     if (!search) {
       return [];
     }
 
-    return this.products.filter(
-      (product) =>
-        product.productName.toLowerCase().includes(search) ||
-        product.barcode.toLowerCase().includes(search) ||
-        product.productId.toLowerCase().includes(search),
-    );
+     return this.products.filter(product =>
+    (product.productName ?? '').toLowerCase().includes(search)
+  );
   }
   // Set Transaction Date
   setTransactionDate(): void {
