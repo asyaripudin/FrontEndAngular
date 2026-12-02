@@ -2,6 +2,7 @@
   margin-top: 0;
   padding-top: 10px;
 }
+/*
 .btn-delete {
   background-color: white !important;
   color: red !important;
@@ -18,4 +19,30 @@
 
 .btn-delete:hover {
   background-color: #f5f5f5 !important;
+}
+*/
+.btn-delete {
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  color: #dc3545; /* warna merah */
+  cursor: pointer;
+  padding: 4px;
+}
+
+.btn-delete:hover {
+  color: #a71d2a; /* merah lebih gelap saat hover */
+}
+
+.btn-delete:focus,
+.btn-delete:active {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+/* Jika ikon menggunakan tag <svg> */
+.btn-delete svg {
+  fill: currentColor; /* otomatis mengikuti color: #dc3545 */
 }
