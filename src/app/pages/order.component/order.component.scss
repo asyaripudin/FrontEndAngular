@@ -2,47 +2,29 @@
   margin-top: 0;
   padding-top: 10px;
 }
-/*
-.btn-delete {
-  background-color: white !important;
-  color: red !important;
-  width: 42px;
-  height: 42px;
-  border: none;
-  border-radius: 6px;
-}
-
-.btn-delete mat-icon {
-  color: #dc3545 !important;
-  font-size: 24px;
-}
-
-.btn-delete:hover {
-  background-color: #f5f5f5 !important;
-}
-*/
 .btn-delete {
   background: transparent;
   border: none;
   outline: none;
   box-shadow: none;
-  color: #dc3545; /* warna merah */
+  color: #dc3545;
   cursor: pointer;
-  padding: 4px;
+  padding: 4px 8px;
+  font-size: 18px;
 }
 
 .btn-delete:hover {
-  color: #a71d2a; /* merah lebih gelap saat hover */
+  color: #a71d2a !important;
 }
 
 .btn-delete:focus,
 .btn-delete:active {
+  background: transparent;
   border: none;
   outline: none;
   box-shadow: none;
 }
 
-/* Jika ikon menggunakan tag <svg> */
-.btn-delete svg {
-  fill: currentColor; /* otomatis mengikuti color: #dc3545 */
+.btn-delete i {
+  color: inherit;
 }

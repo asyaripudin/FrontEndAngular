@@ -28,7 +28,7 @@ interface OrderDetail {
 @Component({
   selector: 'app-order',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, MatIcon],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './order.component.html',
 })
 export class OrderComponent implements OnInit {
