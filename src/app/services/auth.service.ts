@@ -46,6 +46,28 @@ export class AuthService {
     return this.http.get<any>(`${this.apiUrl}/Karyawan/Me`, { withCredentials: true });
   }
 
+  getInvoiceNumber(): Observable<any> {
+    return this.http.get(`${this.apiUrl}/Order/InvoiceNumber`); //untuk get Invoice Number dari endpoint InvoiceNumber di Api
+  }
+
+  getCustomer(): Observable<any> {
+    return this.http.get(`${this.apiUrl}/Customer/GetCustomer`); //untuk get Customer dari endpoint GetCustomer di Api
+  }
+
+  getProduct(ProductID: string): Observable<any> {
+    return this.http.get(`
+      ${this.apiUrl}/Product/GetProductByProductId/${ProductID}`, { withCredentials: true }); //untuk get Product dari endpoint GetProduct di Api
+  }
+
+  getProducts(): Observable<any> {
+  return this.http.get(
+    `${this.apiUrl}/Product/GetProduct`,
+    {
+      withCredentials: true
+    }
+  );
+}
+
   logout(): Observable<any> {
     return this.http.post(
       `${this.apiUrl}/Karyawan/Logout`,

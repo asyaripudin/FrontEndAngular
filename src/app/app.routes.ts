@@ -6,6 +6,7 @@ import { AdminPageComponent } from './pages/admin-page.component/admin-page.comp
 import { authGuard } from './guards/auth.guard';
 import { StaffPageComponent } from './pages/staff-page.component/staff-page.component';
 import { AboutComponent } from './pages/about.component/about.component';
+import { OrderComponent } from './pages/order.component/order.component';
 
 export const routes: Routes = [
   { path: 'register', component: FormRegisterComponent },
@@ -21,6 +22,7 @@ export const routes: Routes = [
       { path: 'register/:nik', component: FormRegisterComponent, canActivate: [authGuard] },
       { path: 'profile/:nik', component: FormRegisterComponent, canActivate: [authGuard] },
       { path: 'about', component: AboutComponent, canActivate: [authGuard] },
+      { path: 'order', component: OrderComponent, canActivate: [authGuard] },
 
     ]
   },
