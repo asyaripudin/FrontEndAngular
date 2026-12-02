@@ -262,6 +262,24 @@ export class OrderComponent implements OnInit {
   }
 
   get filteredProducts(): Product[] {
+  const keyword = (this.searchProduct ?? '').toLowerCase();
+
+  return (this.products ?? []).filter(product => {
+    const productName = (product.productName ?? '').toLowerCase();
+    const productId = (product.productId ?? '').toLowerCase();
+    const barcode = (product.barcode ?? '').toLowerCase();
+
+    return (
+      productName.includes(keyword) ||
+      productId.includes(keyword) ||
+      barcode.includes(keyword)
+    );
+  });
+}
+
+
+ /*
+  get filteredProducts(): Product[] {
     const search = (this.searchProduct ?? '').toLowerCase();
 
     if (!search) {
@@ -272,6 +290,7 @@ export class OrderComponent implements OnInit {
     (product.productName ?? '').toLowerCase().includes(search)
   );
   }
+  */
   // Set Transaction Date
   setTransactionDate(): void {
     const now = new Date();
