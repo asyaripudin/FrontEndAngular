@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
+import { MatIcon } from '@angular/material/icon';
 interface Customer {
   customerId: string;
   customerName: string;
@@ -27,7 +28,7 @@ interface OrderDetail {
 @Component({
   selector: 'app-order',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, MatIcon],
   templateUrl: './order.component.html',
 })
 export class OrderComponent implements OnInit {
